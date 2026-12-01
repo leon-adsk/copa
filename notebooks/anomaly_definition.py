@@ -117,16 +117,13 @@ def _(SPEED_COL, STATE_COL):
     return (filter_stable_execute,)
 
 
-@app.cell
-def _():
-    def get_run_bounds(df):
-        return (
-            df.groupby("run_id")["datetime"]
-            .agg(start="min", end="max")
-            .reset_index()
-        )
-
-    return (get_run_bounds,)
+@app.function
+def get_run_bounds(df):
+    return (
+        df.groupby("run_id")["datetime"]
+        .agg(start="min", end="max")
+        .reset_index()
+    )
 
 
 @app.cell
@@ -136,7 +133,6 @@ def _(
     add_package_deltas,
     drop_invalid_rows,
     filter_stable_execute,
-    get_run_bounds,
     mo,
     raw_df,
 ):
@@ -214,12 +210,9 @@ def _(np):
     return (rolling_mean_zscore,)
 
 
-@app.cell
-def _():
-    def rolling_std_ratio(series, sigma, window="5min", min_periods=10):
-        return series.rolling(window, min_periods=min_periods).std() / sigma
-
-    return (rolling_std_ratio,)
+@app.function
+def rolling_std_ratio(series, sigma, window="5min", min_periods=10):
+    return series.rolling(window, min_periods=min_periods).std() / sigma
 
 
 @app.cell
@@ -263,7 +256,7 @@ def _(clean_df, mo):
         stop=clean_df["datetime"].max().date(),
         label="Plot Range",
     )
-    show_runs_ui = mo.ui.checkbox(value=True, label="Mark run starts/ends")
+    show_runs_ui = mo.ui.checkbox(value=True, label="Shade alternating runs")
     mo.hstack([window_ui, z_thresh_ui, std_ratio_ui, date_range_ui, show_runs_ui])
     return date_range_ui, show_runs_ui, std_ratio_ui, window_ui, z_thresh_ui
 
@@ -278,7 +271,6 @@ def _(
     pd,
     rolling_defective_zscore,
     rolling_mean_zscore,
-    rolling_std_ratio,
     sensor_baseline,
     std_ratio_ui,
     window_ui,
@@ -313,7 +305,7 @@ def _(
     # signals share the exact same index and hourly "% of hour" scale.
     flags_df = _exec_flags.reindex(clean_df["datetime"], fill_value=False)
     flags_df["Equipment Failure"] = flag_equipment_failure(clean_df)
-    return flags_df, scores_df
+    return (flags_df,)
 
 
 @app.cell(hide_code=True)
@@ -370,7 +362,7 @@ def _(CLEAN_END, CLEAN_START, extract_episodes, flags_df, np, pd):
 
     period_summary = pd.DataFrame(_summary_rows)
     period_summary
-    return (period_summary,)
+    return
 
 
 @app.cell(hide_code=True)
@@ -378,7 +370,7 @@ def _(mo):
     mo.md(r"""
     ## Anomaly timeline
 
-    Each panel below shows what share of every hour was flagged by that signal. The gold band marks the known clean window, green dashed lines mark run starts, and red dotted lines mark run ends. Zooming into a shorter date range with the controls above makes individual runs and bursts much easier to read.
+    Each panel below shows what share of every hour was flagged by that signal. Alternating gray background bands separate consecutive production runs, and the gold band highlights the known clean window on top. Zooming into a shorter date range with the controls above makes individual runs and bursts much easier to read.
     """)
     return
 
@@ -399,27 +391,36 @@ def _(CLEAN_END, CLEAN_START, plt, sns):
             aspect=6.5,
             facet_kws={"sharey": False},
             linewidth=1.2,
+            zorder=3,
         )
 
         vis_runs = bounds[(bounds["end"] >= start_dt) & (bounds["start"] <= end_dt)]
-        alpha = 0.22 if len(vis_runs) > 60 else 0.55
+        shaded_runs = vis_runs[vis_runs["run_id"] % 2 == 1]
 
         for ax in g.axes.flat:
             line = ax.lines[0] if ax.lines else None
             if line is not None:
-                ax.fill_between(line.get_xdata(), line.get_ydata(), alpha=0.25)
-            ax.axvspan(CLEAN_START, CLEAN_END, color="gold", alpha=0.3, zorder=0)
+                ax.fill_between(line.get_xdata(), line.get_ydata(), alpha=0.25, zorder=2)
             if show_runs:
-                for ts in vis_runs["start"]:
-                    ax.axvline(ts, color="seagreen", ls="--", lw=0.7, alpha=alpha)
-                for ts in vis_runs["end"]:
-                    ax.axvline(ts, color="crimson", ls=":", lw=0.7, alpha=alpha)
+                for row in shaded_runs.itertuples(index=False):
+                    s = max(row.start, start_dt)
+                    e = min(row.end, end_dt)
+                    ax.axvspan(s, e, color="#cbd5e1", alpha=0.4, lw=0, zorder=0)
+            if CLEAN_END >= start_dt and CLEAN_START <= end_dt:
+                ax.axvspan(
+                    max(CLEAN_START, start_dt),
+                    min(CLEAN_END, end_dt),
+                    color="#fde68a",
+                    alpha=0.8,
+                    lw=0,
+                    zorder=1,
+                )
             ax.set_ylabel("% hr")
 
         g.set_titles("{row_name}")
         g.figure.subplots_adjust(top=0.93)
         g.figure.suptitle(
-            "Hourly % of Time Flagged (Gold = Clean Window | Green -- = Run Start | Red : = Run End)"
+            "Hourly % of Time Flagged (Alternating Gray = Runs | Gold = Clean Window)"
         )
         plt.xticks(rotation=45, ha="right")
         return g.figure
@@ -428,7 +429,14 @@ def _(CLEAN_END, CLEAN_START, plt, sns):
 
 
 @app.cell
-def _(date_range_ui, flags_df, pd, plot_anomaly_timeline, run_bounds, show_runs_ui):
+def _(
+    date_range_ui,
+    flags_df,
+    pd,
+    plot_anomaly_timeline,
+    run_bounds,
+    show_runs_ui,
+):
     _start = pd.Timestamp(date_range_ui.value[0])
     _end = pd.Timestamp(date_range_ui.value[1]) + pd.Timedelta(days=1)
     plot_anomaly_timeline(flags_df, run_bounds, _start, _end, show_runs=show_runs_ui.value)
@@ -454,7 +462,7 @@ def _(extract_episodes, flags_df, inspect_signal_ui):
         .head(15)
     )
     top_episodes
-    return (top_episodes,)
+    return
 
 
 @app.cell(hide_code=True)
@@ -486,7 +494,15 @@ def _(DEF_COL, PROC_COL):
 
 
 @app.cell
-def _(baseline_def_rate, clean_df, exec_df, plt, sns, summarize_run_defects, window_ui):
+def _(
+    baseline_def_rate,
+    clean_df,
+    exec_df,
+    plt,
+    sns,
+    summarize_run_defects,
+    window_ui,
+):
     _run_def = summarize_run_defects(clean_df, exec_df, window=window_ui.value)
 
     _fig, _ax = plt.subplots(figsize=(8, 4))
