@@ -15,8 +15,8 @@ uv run --with python-pptx python presentation/build_deck.py   # rebuilds the sli
 
 Walkthrough and presentation: `notebooks/anomaly_findings_colab.ipynb`. It is saved with all results, so it can be
 shown without running anything. To run it, press play on the **Start** cell once; after that every step runs on its own,
-in any order (or use Run All). Step 9 (what the anomalies cause) is computed in the notebook itself from the episode
-tables in `results/tables/` and the bottle counters.
+in any order (or use Run All). Step 9 (what the anomalies cause) and step 12 (outlook: forecast of the start times and next
+steps) are computed in the notebook itself from the episode tables in `results/tables/` and the bottle counters.
 
 * **Local kernel in VS Code** (nothing is downloaded): select the kernel "copa (local)". To create it on another
   computer, keeping the environment out of OneDrive:
