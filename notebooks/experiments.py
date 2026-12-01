@@ -222,7 +222,7 @@ def _(date_range, find_anomalies, pd, plt, selected_cols, sns, threshhold):
         fill=True,
         common_norm=False,
         alpha=0.1,
-        bw_adjust=0.3,
+        bw_adjust=0.01,
     )
 
     _span = _ax.axvspan(
