@@ -1,0 +1,697 @@
+{
+ "version": "2026-12-01 v3",
+ "places": {
+  "1": 0,
+  "2": 32,
+  "3": 59,
+  "4": 88,
+  "5": 123,
+  "6": 152,
+  "7": 179,
+  "8": 209
+ },
+ "rq1": {
+  "Rare values": {
+   "found %": 36.462093862815884,
+   "found": 101,
+   "planned": 277,
+   "per kind %": {
+    "1": 45.714285714285715,
+    "2": 17.142857142857142,
+    "3": 5.714285714285714,
+    "4": 97.14285714285714,
+    "5": 25.71428571428571,
+    "6": 23.52941176470588,
+    "7": 2.941176470588235,
+    "8": 73.52941176470588
+   },
+   "alarm where nothing is planned %": 3.2490974729241873,
+   "false alarms in the clean window": 0,
+   "false alarms per day": 0.0,
+   "warning before the peak (min)": 0.675,
+   "rows marked %": 0.38668828323547455
+  },
+  "Outside the normal range": {
+   "found %": 94.22382671480143,
+   "found": 261,
+   "planned": 277,
+   "per kind %": {
+    "1": 100.0,
+    "2": 94.28571428571428,
+    "3": 97.14285714285714,
+    "4": 97.14285714285714,
+    "5": 88.57142857142857,
+    "6": 76.47058823529412,
+    "7": 100.0,
+    "8": 100.0
+   },
+   "alarm where nothing is planned %": 3.2490974729241873,
+   "false alarms in the clean window": 0,
+   "false alarms per day": 0.0,
+   "warning before the peak (min)": 5.85,
+   "rows marked %": 20.384387871352207
+  },
+  "Isolation Forest (1 % of rows)": {
+   "found %": 29.602888086642597,
+   "found": 82,
+   "planned": 277,
+   "per kind %": {
+    "1": 37.142857142857146,
+    "2": 25.71428571428571,
+    "3": 17.142857142857142,
+    "4": 28.57142857142857,
+    "5": 37.142857142857146,
+    "6": 5.88235294117647,
+    "7": 50.0,
+    "8": 35.294117647058826
+   },
+   "alarm where nothing is planned %": 0.36101083032490977,
+   "false alarms in the clean window": 0,
+   "false alarms per day": 0.0,
+   "warning before the peak (min)": 1.6749999999999998,
+   "rows marked %": 0.5345719043028657
+  },
+  "Isolation Forest (10 % of rows)": {
+   "found %": 88.4476534296029,
+   "found": 245,
+   "planned": 277,
+   "per kind %": {
+    "1": 82.85714285714286,
+    "2": 97.14285714285714,
+    "3": 94.28571428571428,
+    "4": 97.14285714285714,
+    "5": 85.71428571428571,
+    "6": 82.35294117647058,
+    "7": 67.64705882352942,
+    "8": 100.0
+   },
+   "alarm where nothing is planned %": 22.743682310469314,
+   "false alarms in the clean window": 6,
+   "false alarms per day": 34.56,
+   "warning before the peak (min)": 5.85,
+   "rows marked %": 5.344075891683463
+  }
+ },
+ "rq2": {
+  "per kind": {
+   "1": {
+    "online %": 100.0,
+    "batch %": 100.0,
+    "later (min)": 0.0
+   },
+   "2": {
+    "online %": 94.28571428571428,
+    "batch %": 94.28571428571428,
+    "later (min)": 0.5
+   },
+   "3": {
+    "online %": 97.14285714285714,
+    "batch %": 97.14285714285714,
+    "later (min)": 0.0
+   },
+   "4": {
+    "online %": 97.14285714285714,
+    "batch %": 97.14285714285714,
+    "later (min)": 0.5
+   },
+   "5": {
+    "online %": 88.57142857142857,
+    "batch %": 91.42857142857143,
+    "later (min)": 0.5
+   },
+   "6": {
+    "online %": 76.47058823529412,
+    "batch %": 79.41176470588235,
+    "later (min)": 1.5
+   },
+   "7": {
+    "online %": 100.0,
+    "batch %": 100.0,
+    "later (min)": 0.0
+   },
+   "8": {
+    "online %": 100.0,
+    "batch %": 100.0,
+    "later (min)": 0.5
+   }
+  },
+  "online %": 94.22382671480143,
+  "batch %": 94.94584837545126,
+  "later (min)": 0.45,
+  "false alarms online": 0,
+  "false alarms batch": 0
+ },
+ "rq3 sampling": [
+  {
+   "interval s": 3,
+   "per kind %": {
+    "1": 100.0,
+    "2": 94.28571428571428,
+    "3": 97.14285714285714,
+    "4": 97.14285714285714,
+    "5": 88.57142857142857,
+    "6": 76.47058823529412,
+    "7": 100.0,
+    "8": 100.0
+   },
+   "all %": 94.2016806722689,
+   "rows per day and variable": 28800
+  },
+  {
+   "interval s": 6,
+   "per kind %": {
+    "1": 100.0,
+    "2": 74.28571428571429,
+    "3": 89.99999999999999,
+    "4": 91.42857142857143,
+    "5": 88.57142857142857,
+    "6": 69.11764705882352,
+    "7": 100.0,
+    "8": 100.0
+   },
+   "all %": 89.17542016806722,
+   "rows per day and variable": 14400
+  },
+  {
+   "interval s": 9,
+   "per kind %": {
+    "1": 100.0,
+    "2": 68.57142857142856,
+    "3": 79.04761904761907,
+    "4": 74.28571428571429,
+    "5": 87.61904761904762,
+    "6": 54.90196078431372,
+    "7": 99.01960784313727,
+    "8": 100.0
+   },
+   "all %": 82.93067226890756,
+   "rows per day and variable": 9600
+  },
+  {
+   "interval s": 15,
+   "per kind %": {
+    "1": 97.14285714285714,
+    "2": 62.857142857142854,
+    "3": 51.42857142857142,
+    "4": 52.85714285714285,
+    "5": 87.14285714285714,
+    "6": 48.52941176470588,
+    "7": 97.05882352941177,
+    "8": 100.0
+   },
+   "all %": 74.62710084033614,
+   "rows per day and variable": 5760
+  },
+  {
+   "interval s": 30,
+   "per kind %": {
+    "1": 93.57142857142857,
+    "2": 40.714285714285715,
+    "3": 13.571428571428573,
+    "4": 24.28571428571428,
+    "5": 87.14285714285714,
+    "6": 38.97058823529412,
+    "7": 91.17647058823529,
+    "8": 100.0
+   },
+   "all %": 61.17909663865546,
+   "rows per day and variable": 2880
+  },
+  {
+   "interval s": 60,
+   "per kind %": {
+    "1": 86.42857142857143,
+    "2": 25.71428571428571,
+    "3": 0.0,
+    "4": 11.428571428571429,
+    "5": 86.42857142857143,
+    "6": 0.0,
+    "7": 80.88235294117648,
+    "8": 98.52941176470588
+   },
+   "all %": 48.6764705882353,
+   "rows per day and variable": 1440
+  }
+ ],
+ "rq3 hysteresis": [
+  {
+   "hysteresis": 0.0,
+   "rows stored %": {
+    "Sim/Global/M7_CompAir": 91.84475276170436,
+    "Sim/Global/M7_Power": 92.96473875996602,
+    "Sim/Global/M7_FillWeight": 64.57656374147237
+   },
+   "per kind %": {
+    "1": 100.0,
+    "2": 94.28571428571428,
+    "3": 97.14285714285714,
+    "4": 97.14285714285714,
+    "5": 88.57142857142857,
+    "6": 76.47058823529412,
+    "7": 100.0,
+    "8": 100.0
+   }
+  },
+  {
+   "hysteresis": 0.1,
+   "rows stored %": {
+    "Sim/Global/M7_CompAir": 78.00609328423637,
+    "Sim/Global/M7_Power": 79.54080933724211,
+    "Sim/Global/M7_FillWeight": 62.051015096304006
+   },
+   "per kind %": {
+    "1": 100.0,
+    "2": 94.28571428571428,
+    "3": 97.14285714285714,
+    "4": 97.14285714285714,
+    "5": 88.57142857142857,
+    "6": 76.47058823529412,
+    "7": 100.0,
+    "8": 100.0
+   }
+  },
+  {
+   "hysteresis": 0.2,
+   "rows stored %": {
+    "Sim/Global/M7_CompAir": 67.8628572681045,
+    "Sim/Global/M7_Power": 67.55582344721773,
+    "Sim/Global/M7_FillWeight": 59.63725033562564
+   },
+   "per kind %": {
+    "1": 100.0,
+    "2": 94.28571428571428,
+    "3": 97.14285714285714,
+    "4": 97.14285714285714,
+    "5": 88.57142857142857,
+    "6": 73.52941176470588,
+    "7": 100.0,
+    "8": 100.0
+   }
+  },
+  {
+   "hysteresis": 0.5,
+   "rows stored %": {
+    "Sim/Global/M7_CompAir": 56.31411099421357,
+    "Sim/Global/M7_Power": 39.61807172799255,
+    "Sim/Global/M7_FillWeight": 52.240883311871556
+   },
+   "per kind %": {
+    "1": 100.0,
+    "2": 91.42857142857143,
+    "3": 97.14285714285714,
+    "4": 97.14285714285714,
+    "5": 88.57142857142857,
+    "6": 61.76470588235294,
+    "7": 100.0,
+    "8": 100.0
+   }
+  },
+  {
+   "hysteresis": 1.0,
+   "rows stored %": {
+    "Sim/Global/M7_CompAir": 46.24101350166579,
+    "Sim/Global/M7_Power": 15.948930107674183,
+    "Sim/Global/M7_FillWeight": 40.76824022575961
+   },
+   "per kind %": {
+    "1": 100.0,
+    "2": 71.42857142857143,
+    "3": 97.14285714285714,
+    "4": 97.14285714285714,
+    "5": 88.57142857142857,
+    "6": 61.76470588235294,
+    "7": 100.0,
+    "8": 100.0
+   }
+  },
+  {
+   "hysteresis": 2.0,
+   "rows stored %": {
+    "Sim/Global/M7_CompAir": 29.1968043135192,
+    "Sim/Global/M7_Power": 1.695388914764788,
+    "Sim/Global/M7_FillWeight": 22.008274199293133
+   },
+   "per kind %": {
+    "1": 100.0,
+    "2": 22.857142857142858,
+    "3": 97.14285714285714,
+    "4": 97.14285714285714,
+    "5": 88.57142857142857,
+    "6": 64.70588235294117,
+    "7": 94.11764705882352,
+    "8": 100.0
+   }
+  }
+ ],
+ "costs": {
+  "export_2026-11-04": {
+   "per kind": {
+    "1": {
+     "defective per 1,000": 39.42213862450324,
+     "extra defective bottles per anomaly": -3.8225347646306806,
+     "anomalies": 35
+    },
+    "2": {
+     "defective per 1,000": 39.255673259900696,
+     "extra defective bottles per anomaly": -5.438758022975752,
+     "anomalies": 33
+    },
+    "3": {
+     "defective per 1,000": 39.71384129610318,
+     "extra defective bottles per anomaly": -3.209169897216634,
+     "anomalies": 35
+    },
+    "4": {
+     "defective per 1,000": 39.57743047987795,
+     "extra defective bottles per anomaly": -5.000956596024726,
+     "anomalies": 37
+    },
+    "5": {
+     "defective per 1,000": 149.27015330448177,
+     "extra defective bottles per anomaly": 507.91015855886997,
+     "anomalies": 38
+    },
+    "6": {
+     "defective per 1,000": 39.29645373466297,
+     "extra defective bottles per anomaly": -5.425328280365479,
+     "anomalies": 27
+    },
+    "7": {
+     "defective per 1,000": 39.5719238305783,
+     "extra defective bottles per anomaly": -4.2832672581447495,
+     "anomalies": 37
+    },
+    "8": {
+     "defective per 1,000": 216.95185785038612,
+     "extra defective bottles per anomaly": 1213.3861281287197,
+     "anomalies": 31
+    }
+   },
+   "normal, no anomaly": 40.36819016505731,
+   "clean window": 40.238655989951326,
+   "short stops": {
+    "stops per anomaly": 18.0,
+    "seconds per stop": 3.0,
+    "lost seconds per anomaly": 69.08571428571429
+   },
+   "air": {
+    "average inside": 31.60671163575042,
+    "average normal": 28.634081058134864,
+    "higher %": 10.381442210701008
+   },
+   "power": {
+    "average inside": 10.660810411120972,
+    "average normal": 9.795442155592298,
+    "higher %": 8.834397077569678
+   },
+   "Equipment Failure per hour in the 20 min after the start": {
+    "1": 2.4,
+    "2": 1.8181818181818181,
+    "3": 1.8,
+    "4": 2.0270270270270268,
+    "5": 1.3421052631578947,
+    "6": 1.6666666666666667,
+    "7": 1.7027027027027026,
+    "8": 2.225806451612903
+   },
+   "Equipment Failure per hour, all time": 1.8310810810810811,
+   "cycles": 35
+  },
+  "export_2026-11-20": {
+   "per kind": {
+    "1": {
+     "defective per 1,000": 39.29269495643278,
+     "extra defective bottles per anomaly": -3.8682469877835914,
+     "anomalies": 88
+    },
+    "2": {
+     "defective per 1,000": 40.00997624079495,
+     "extra defective bottles per anomaly": -1.302262274289173,
+     "anomalies": 56
+    },
+    "3": {
+     "defective per 1,000": 39.665612240940895,
+     "extra defective bottles per anomaly": -2.30307942460088,
+     "anomalies": 52
+    },
+    "4": {
+     "defective per 1,000": 39.486939425147455,
+     "extra defective bottles per anomaly": -3.3562681527030542,
+     "anomalies": 67
+    },
+    "5": {
+     "defective per 1,000": 155.5170183998589,
+     "extra defective bottles per anomaly": 571.5098045643508,
+     "anomalies": 96
+    },
+    "6": {
+     "defective per 1,000": 40.165210322364274,
+     "extra defective bottles per anomaly": -0.881363647497054,
+     "anomalies": 51
+    },
+    "7": {
+     "defective per 1,000": 39.73688446951971,
+     "extra defective bottles per anomaly": -3.4016548384150607,
+     "anomalies": 93
+    },
+    "8": {
+     "defective per 1,000": 225.23753110076757,
+     "extra defective bottles per anomaly": 1318.2920707418027,
+     "anomalies": 65
+    }
+   },
+   "normal, no anomaly": 40.32907018530514,
+   "short stops": {
+    "stops per anomaly": 11.0,
+    "seconds per stop": 10.0,
+    "lost seconds per anomaly": 124.42307692307692
+   },
+   "air": {
+    "average inside": 32.11173974540311,
+    "average normal": 28.64795197069398,
+    "higher %": 12.09087399424742
+   },
+   "power": {
+    "average inside": 10.895398351648351,
+    "average normal": 9.802098907808155,
+    "higher %": 11.153727932384939
+   },
+   "Equipment Failure per hour in the 20 min after the start": {
+    "1": 1.9090909090909092,
+    "2": 1.9285714285714284,
+    "3": 1.903846153846154,
+    "4": 1.8358208955223883,
+    "5": 1.9375,
+    "6": 2.235294117647059,
+    "7": 2.032258064516129,
+    "8": 1.9846153846153844
+   },
+   "Equipment Failure per hour, all time": 1.8642193233671969,
+   "cycles": 90
+  }
+ },
+ "forecast test": [
+  {
+   "tested on": "02.11.-04.11. 10:50",
+   "kind": 2,
+   "predictions": 14,
+   "right": 14,
+   "by chance %": 11.931818181818182,
+   "typical error (min)": 2.0416666666666665
+  },
+  {
+   "tested on": "02.11.-04.11. 10:50",
+   "kind": 3,
+   "predictions": 14,
+   "right": 13,
+   "by chance %": 11.079545454545455,
+   "typical error (min)": 0.7333333333333333
+  },
+  {
+   "tested on": "02.11.-04.11. 10:50",
+   "kind": 4,
+   "predictions": 14,
+   "right": 13,
+   "by chance %": 11.363636363636363,
+   "typical error (min)": 2.4833333333333334
+  },
+  {
+   "tested on": "02.11.-04.11. 10:50",
+   "kind": 5,
+   "predictions": 14,
+   "right": 14,
+   "by chance %": 23.295454545454543,
+   "typical error (min)": 1.725
+  },
+  {
+   "tested on": "02.11.-04.11. 10:50",
+   "kind": 6,
+   "predictions": 13,
+   "right": 11,
+   "by chance %": 9.375,
+   "typical error (min)": 1.6833333333333333
+  },
+  {
+   "tested on": "02.11.-04.11. 10:50",
+   "kind": 7,
+   "predictions": 13,
+   "right": 13,
+   "by chance %": 11.363636363636363,
+   "typical error (min)": 1.3166666666666667
+  },
+  {
+   "tested on": "02.11.-04.11. 10:50",
+   "kind": 8,
+   "predictions": 13,
+   "right": 13,
+   "by chance %": 23.295454545454543,
+   "typical error (min)": 1.2833333333333334
+  },
+  {
+   "tested on": "02.11.-04.11. 10:50",
+   "kind": 1,
+   "predictions": 13,
+   "right": 13,
+   "by chance %": 11.789772727272728,
+   "typical error (min)": 1.6666666666666667
+  },
+  {
+   "tested on": "export of 20.11.2026",
+   "kind": 2,
+   "predictions": 90,
+   "right": 56,
+   "by chance %": 7.508912655971479,
+   "typical error (min)": 1.4916666666666667
+  },
+  {
+   "tested on": "export of 20.11.2026",
+   "kind": 3,
+   "predictions": 90,
+   "right": 49,
+   "by chance %": 6.7736185383244205,
+   "typical error (min)": 1.9666666666666666
+  },
+  {
+   "tested on": "export of 20.11.2026",
+   "kind": 4,
+   "predictions": 90,
+   "right": 63,
+   "by chance %": 8.845811051693405,
+   "typical error (min)": 2.35
+  },
+  {
+   "tested on": "export of 20.11.2026",
+   "kind": 5,
+   "predictions": 89,
+   "right": 74,
+   "by chance %": 21.4126559714795,
+   "typical error (min)": 2.5
+  },
+  {
+   "tested on": "export of 20.11.2026",
+   "kind": 6,
+   "predictions": 89,
+   "right": 48,
+   "by chance %": 6.662210338680927,
+   "typical error (min)": 3.15
+  },
+  {
+   "tested on": "export of 20.11.2026",
+   "kind": 7,
+   "predictions": 89,
+   "right": 88,
+   "by chance %": 11.942959001782532,
+   "typical error (min)": 1.5666666666666667
+  },
+  {
+   "tested on": "export of 20.11.2026",
+   "kind": 8,
+   "predictions": 89,
+   "right": 85,
+   "by chance %": 21.4126559714795,
+   "typical error (min)": 2.283333333333333
+  },
+  {
+   "tested on": "export of 20.11.2026",
+   "kind": 1,
+   "predictions": 89,
+   "right": 86,
+   "by chance %": 11.631016042780749,
+   "typical error (min)": 2.2
+  }
+ ],
+ "list export_2026-11-04": {
+  "anomalies": 273,
+  "in the clean window": 0,
+  "per kind": {
+   "1": 35,
+   "2": 33,
+   "3": 35,
+   "4": 37,
+   "5": 38,
+   "6": 27,
+   "7": 37,
+   "8": 31
+  },
+  "median minutes": {
+   "1": 8.2,
+   "2": 5.4,
+   "3": 8.0,
+   "4": 7.9,
+   "5": 5.6,
+   "6": 5.5,
+   "7": 7.6,
+   "8": 8.85
+  },
+  "planned": 277,
+  "found at their time": 261,
+  "found per kind %": {
+   "1": 100.0,
+   "2": 94.28571428571428,
+   "3": 97.14285714285714,
+   "4": 97.14285714285714,
+   "5": 88.57142857142857,
+   "6": 76.47058823529412,
+   "7": 100.0,
+   "8": 100.0
+  },
+  "cycles": 35
+ },
+ "list export_2026-11-20": {
+  "anomalies": 568,
+  "in the clean window": null,
+  "per kind": {
+   "1": 88,
+   "2": 56,
+   "3": 52,
+   "4": 67,
+   "5": 96,
+   "6": 51,
+   "7": 93,
+   "8": 65
+  },
+  "median minutes": {
+   "1": 7.583333333333334,
+   "2": 4.666666666666667,
+   "3": 6.416666666666666,
+   "4": 4.5,
+   "5": 4.916666666666666,
+   "6": 5.666666666666667,
+   "7": 7.333333333333333,
+   "8": 9.5
+  },
+  "planned": 716,
+  "found at their time": 550,
+  "found per kind %": {
+   "1": 96.66666666666667,
+   "2": 62.22222222222222,
+   "3": 54.44444444444444,
+   "4": 70.0,
+   "5": 83.14606741573034,
+   "6": 53.93258426966292,
+   "7": 98.87640449438202,
+   "8": 95.50561797752809
+  },
+  "cycles": 90
+ }
+}

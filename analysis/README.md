@@ -1,107 +1,67 @@
-# analysis/ - finding the anomalies in the COPA-DATA filler M7 exports
+# analysis/ - the anomalies of the COPA-DATA filler M7
 
-Reproducible pipeline from the raw zenon files to tables, figures and first answers to the three research questions.
-All tables and figures use the real variable names from the files (for example `Sim/Global/M7_CompAir`); nothing is
-renamed or simulated.
+**Corrected on 01.12.2026.** The earlier analysis (three variables, 162 episodes) was incomplete and partly wrong. What
+changed is listed at the top of `notebooks/anomaly_findings_colab.ipynb`. The old scripts and results were removed (they are
+still in the git history). The slides in `presentation/` are from before the correction: do not use them.
 
-## Run it
+## The notebook
+Open it with this link; it always loads the newest version that was pushed to branch `jbt`:
+<https://colab.research.google.com/github/leon-adsk/copa/blob/jbt/notebooks/anomaly_findings_colab.ipynb>
 
-```bash
-git lfs pull                                              # the raw files in data/txt are Git LFS files
-uv run python analysis/run_analysis.py                    # ~30 s; writes results/
-uv run python analysis/run_analysis.py --write-processed  # also two large CSVs in data/processed/ (~57 MB)
-uv run --with python-pptx python presentation/build_deck.py   # rebuilds the slides from results/metrics.json
-```
-
-Walkthrough and presentation: `notebooks/anomaly_findings_colab.ipynb`. It is saved with all results, so it can be
-shown without running anything. To run it, press play on the **Start** cell once; after that every step runs on its own,
-in any order (or use Run All). Step 9 (what the anomalies cause) and step 12 (outlook: forecast of the start times and next
-steps) are computed in the notebook itself from the episode tables in `results/tables/` and the bottle counters.
-
-* **Local kernel in VS Code** (nothing is downloaded): select the kernel "copa (local)". To create it on another
-  computer, keeping the environment out of OneDrive:
-  ```bash
-  UV_PROJECT_ENVIRONMENT=~/.venvs/copa uv sync --frozen
-  uv pip install --python ~/.venvs/copa/bin/python ipykernel nbformat
-  ~/.venvs/copa/bin/python -m ipykernel install --user --name copa-local --display-name "copa (local)"
-  ```
-* **Colab** (VS Code Colab extension or colab.research.google.com): a Colab server cannot see local files, so the
-  Start cell downloads branch `jbt` from GitHub (the repo is public, so no token; about 410 MB, again in every new
-  Colab session). It gets the last pushed state, so push before using Colab.
+* Every graph starts by itself (no Start cell, no login, no order). START and ZOOM change the time frame.
+* The first graph of a Colab session gets the code and the small data file from GitHub (a few seconds, no Git LFS).
+* `analysis/VERSION` and the version in the notebook belong together. If a page is older than GitHub, its graphs are drawn
+  with the newest code and a yellow box with the link appears. Change both when the notebook changes.
+* In VS Code: open the notebook with the kernel "copa (local)"; nothing is downloaded.
 
 | file | what it does |
 |---|---|
-| `copa_data.py` | reads the six TXT files (columns Date, Time, Variable name, value, Status), drops INVALID rows, builds one row per timestamp with the real variable names as columns, adds the derived columns below |
-| `detectors.py` | the three methods (rare values, outside clean-window range, Isolation Forest), episodes and metrics |
-| `run_analysis.py` | the pipeline: all tables and figures in `results/`, `results/metrics.json`, `results/INSIGHTS.md` |
-| `plot_style.py` | one chart style for all figures |
+| `findings.py` | data, signals, limits from the clean window, the list of anomalies (8 kinds), the clock of the simulation |
+| `questions.py` | research questions 1-3, costs, forecast; writes `results/results.json` and `results/anomalies_*.tsv` |
+| `charts.py` | every graph and table of the notebook, START/ZOOM, version check |
+| `build_data.py` | makes `data/m7_exports.npz` (4.5 MB) from the raw files and compares all 4,802,150 values: identical |
+| `copa_data.py` | reads the raw zenon files in `data/txt` (Git LFS) |
+
+```bash
+uv run python analysis/build_data.py     # only needed if the raw files change (git lfs pull first)
+uv run python analysis/questions.py      # recompute all results (about 15 s)
+```
 
 ## Data and facts used (with source)
-
 | fact | source |
 |---|---|
 | Columns: Date; Time; Variable name; value; Status. Ignore rows with status INVALID | COPA-DATA, mail 13.11.2026 |
-| Export of 04.11.2026 (files `*261104*`): two cyclic archives at 3 s (`FP...`, `17...`) and one recording on change (`07...`) | same mail |
-| Export of 20.11.2026 (files `*261120*`): cyclic archives at 10 s | COPA-DATA, mail 20.11.2026 |
+| Export of 04.11.2026: two archives every 3 s, one on change. Export of 20.11.2026: every 10 s | mails 13.11. and 20.11.2026 |
 | "plenty anomalies over and over again between October 29 and November 4th ~10:50; after that, so Nov 4 ~10:50 - 15:00, no anomalies occurred anymore" | mail 13.11.2026 |
-| Meaning of every variable | README.md, "Variable Descriptions" (copied from the mail of 13.11.2026) |
-| `Sim/Global/M7.Status.StateCurrent` uses PackML state numbers | Leon, `notebooks/master_wide_construction.py` |
+| "There should be anomalies that show signs of degradation" | mail 13.11.2026 |
+| Meaning of every variable | README.md, "Variable Descriptions" |
 
-Checked in the files: the export of 04.11.2026 covers 29.10.2026 06:50 - 04.11.2026 15:00 (0 INVALID rows), the export of
-20.11.2026 covers 04.11.2026 15:00 - 20.11.2026 11:00 (4,086 INVALID rows, all on 04.11. between 15:00:10 and 15:45:20).
-The exports do not overlap. The anomaly statement covers the export of 04.11.2026 only.
+## Method
+What never happens in the clean window (04.11.2026 10:50-15:00) is an anomaly. Limits = lowest and highest value in the clean
+window, widened by one standard deviation (fair test: limits from one half of the window, anomalies counted in the other
+half: 0). Marked rows of one signal less than 5 minutes apart are one anomaly; it lasts at least 1 minute.
 
-## How to see the anomalies (start here)
+| kind | variable | marked when (3 s recording) |
+|---|---|---|
+| 1 Compressed air rises | `Sim/Global/M7_CompAir` | > 33.2 running, > 2.3 stopped, or 60 s average > 30.1 |
+| 2 Power rises | `Sim/Global/M7_Power` | > 11.4 running, or 60 s average > 10.3 |
+| 3 Many short stops | `Sim/Global/M7.Status.CurMachSpeed` | at least 5 stops shorter than 10 s, less than 5 min apart (clean window: at most 4) |
+| 4 Fill weight jumps | `Sim/Global/M7_FillWeight` | < 493.6 or > 506.1, or 60 s standard deviation > 2.53 |
+| 5 Many defective bottles | `Sim/Global/M7.Admin.ProductData_DefectiveCount` | more than 67 per 1,000 in the last 60 s |
+| 6 Fill weight slightly too high | `Sim/Global/M7_FillWeight` | median of the last 3 minutes > 501.0 (or < 499.0) |
+| 7 Fill weight frozen | `Sim/Global/M7_FillWeight` | unchanged for at least 30 s while running (clean window: at most 6 s) |
+| 8 Many defective bottles and fill weight jumps | both | rules 4 and 5 at the same time |
 
-Compare the export of 04.11.2026 before 10:50 (anomalies) with 10:50-15:00 (no anomalies):
+For the export of 20.11.2026 (10 s) the limits come from the clean window thinned to 9 s.
 
-| variable | range while `Sim/Global/M7.Status.CurMachSpeed` = 990 or 1089, 10:50-15:00 | range before 10:50 | rule |
-|---|---|---|---|
-| `Sim/Global/M7_CompAir` | 25.8-31.5 | up to 38.6 | > 33 while running |
-| `Sim/Global/M7_CompAir` (`CurMachSpeed` = 0) | 1.8-2.2 | up to 9.4 | > 2.3 while stopped |
-| `Sim/Global/M7_Power` | 8.8-10.8 | up to 12.7 | > 11.4 while running |
-| `Sim/Global/M7_FillWeight` | 495.1-504.6 | 482.4-517.7 | < 493.6 or > 506.1 while running |
+**Timetable.** The eight kinds come one after the other in a cycle of 240 minutes of simulation time (4:00 h, or 4:22 h while
+the simulation fills about 905 instead of 990 bottles per minute). They start 0, 32, 59, 88, 123, 152, 179 and 209 minutes after
+the compressed air rises. The rules do not use it; it serves as reference ("expected anomalies") for the research questions.
 
-`M07.WS_Cur_State` (machine states) occurs at about the same rate in both periods. The rules fire every day before
-10:50 and never in 10:50-15:00 (`results/tables/rule_hits_per_day_export_2026-11-04.csv`). Pictures:
-`fig00a_same_variable_without_and_with_anomaly.png` and `fig00b_highest_value_per_10min.png`. A plot of all
-180,000 values per variable hides 10-minute episodes in the noise band; zoom in or use the highest value per 10 minutes.
-
-## Derived columns (each defined by real values)
-
-* `machine (from CurMachSpeed)`: `running: CurMachSpeed 990 or 1089`, `stopped: CurMachSpeed 0`,
-  `order end: CurMachSpeed 1100 with MachSpeed 550` (one row at the end of a run; also seen in 10:50-15:00, so not scored),
-  `no CurMachSpeed value (INVALID row or no sample in archive FP)`.
-* `run_id`: +1 at every reset of `Sim/Global/M7.Admin.ProductData_ProcessedCount` (as in Leon's master.csv).
-* `anomaly label`: `anomalies (until 04.11. ~10:50)`, `no anomalies (04.11. 10:50-15:00)`, `no statement (export 20.11.2026)`.
-* `<variable> [rolling mean]` / `[rolling std]`: 60 s window (at least 5 rows), inside running stretches only.
-
-## Methods
-
-* **Rare values** (unsupervised): count how often each value of a variable occurs (same machine condition). A value seen
-  in fewer than 1 of 10,000 rows is rare. Rare rows less than 2 min apart form one alarm event.
-* **Outside clean-window range** (uses the anomaly label): range of 10:50-15:00 widened by one standard deviation of that
-  window, for the values and their rolling mean/std. Flags of one variable less than 5 min apart form one **episode**.
-  The plain min-max of the short window caused false alarms in an out-of-sample test, hence the widening.
-* **Isolation Forest** (unsupervised): sklearn, 200 trees, 1 % alarm budget per machine condition.
-* Episodes are a provisional reference, not ground truth. Evidence that they are real: none in 10:50-15:00, and their
-  start times cluster at the same minutes of every 4-hour cycle (`fig10_episode_start_times_4h_cycle.png`).
-* The data has no failures after the rises, so "lead time" is measured as warning before the peak of an episode.
-
-## Outputs (results/)
-
-* `INSIGHTS.md` (all key numbers in words) and `metrics.json` (the same numbers for the slides)
-* `figures/fig00a ... fig10`, `figures/slides/` (sized for the deck); every axis says what it shows
-* `tables/`: data inventory, rule hits per day, ranges before/after 10:50, `M07.WS_Cur_State` entries per hour, runs,
-  value frequency lists (`value_frequency/`), rare-value events, episodes (by time and by size), episode start times,
-  RQ1-RQ3 tables
-
-## Limits and open questions for COPA-DATA
-
-1. The export of 20.11.2026 has no label. The same rules fire on every day of it. Does it contain anomalies on purpose?
-2. Episode start times repeat in a 4-hour cycle. Is there an injection log (start, end, variable)? With it, precision,
-   recall and lead time could be measured per event.
-3. What happened on 04.11.2026 15:00-15:45 (INVALID rows)? Was the archive switched from 3 s to 10 s then?
-4. Is the order-end row (`CurMachSpeed` 1100 with `MachSpeed` 550) intended?
-5. Units of the variables are not given; figures show the values as recorded.
-6. Archive settings were tested by thinning the real 3 s export and replaying it with a hysteresis, not in zenon itself.
+## Limits
+1. The timetable is our finding, not a label from COPA-DATA. A few settings were chosen after we had seen it.
+2. The clean window is only 4.17 hours: one false alarm there would be 5.8 per day.
+3. If the jumps of kind 8 are too weak to be seen, it is counted as kind 5.
+4. At 10 s recording (export of 20.11.2026) kinds 2, 3, 4 and 6 are found less often.
+5. Archive settings were replayed on the 3 s export, not tested in zenon. Autoencoder, LSTM and a live test are open.
+6. COPA-DATA gives no units; all values are shown as recorded.
