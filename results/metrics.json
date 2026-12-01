@@ -167,7 +167,7 @@
         "hours of data": 24.0
       },
       {
-        "day": "2026-11-04 10:50-15:00 (Andreas: no anomalies)",
+        "day": "2026-11-04 10:50-15:00 (no anomalies)",
         "Sim/Global/M7_CompAir > 33 (running)": 0,
         "Sim/Global/M7_CompAir > 2.3 (stopped)": 0,
         "Sim/Global/M7_Power > 11.4 (running)": 0,

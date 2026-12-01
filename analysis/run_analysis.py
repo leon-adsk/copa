@@ -112,7 +112,7 @@ def rule_hits_per_day(w: pd.DataFrame) -> pd.DataFrame:
     hits = pd.DataFrame({k: f(w) for k, f in RULES.items()})
     day = pd.Series(w.index.strftime("%Y-%m-%d"), index=w.index)
     if w.attrs["export"] == CD.LABELLED:
-        day[w.index >= CLEAN_START] = "2026-11-04 10:50-15:00 (Andreas: no anomalies)"
+        day[w.index >= CLEAN_START] = "2026-11-04 10:50-15:00 (no anomalies)"
         day[(w.index < CLEAN_START) & (w.index >= CLEAN_START.normalize())] = "2026-11-04 until 10:50"
     out = hits.groupby(day).sum()
     out["hours of data"] = (day.value_counts() * w.attrs["step_s"] / 3600).reindex(out.index).round(2)
@@ -146,9 +146,9 @@ def fig_normal_vs_anomaly(w: pd.DataFrame, path: Path) -> None:
             when = pd.Timestamp(a).strftime("%d.%m.%Y %H:%M") + "-" + pd.Timestamp(b).strftime("%H:%M")
             if j == 0:
                 ax.set_ylabel(f"value of {var}\n(unit not given by COPA-DATA)", fontsize=9)
-                ax.set_title(f"{when}  (Andreas: no anomalies)", fontsize=11.5, color="#006300")
+                ax.set_title(f"{when}  (no anomalies)", fontsize=11.5, color="#006300")
             else:
-                ax.set_title(f"{when}  (Andreas: anomalies): {int(out.sum())} values outside", fontsize=11.5,
+                ax.set_title(f"{when}  (anomalies): {int(out.sum())} values outside", fontsize=11.5,
                              color=S.CRITICAL)
     fig.legend(handles=[Patch(color=S.GOOD, alpha=0.3, label="range while running, 04.11. 10:50-15:00"),
                         Line2D([], [], color=S.BLUE, label=f"{CurMachSpeed} = 990/1089"),
@@ -196,9 +196,9 @@ def fig_overview_10min(w1: pd.DataFrame, w2: pd.DataFrame, path: Path) -> None:
     axes[-1].set_xlabel("date (2026); one point = one 10-minute block")
     axes[-1].xaxis.set_major_locator(mdates.DayLocator(interval=2))
     axes[-1].xaxis.set_major_formatter(mdates.DateFormatter("%d.%m"))
-    fig.legend(handles=[Patch(color=S.CRITICAL, alpha=0.15, label="export 04.11.2026 until 04.11. 10:50 (Andreas: anomalies)"),
-                        Patch(color=S.GOOD, alpha=0.5, label="04.11. 10:50-15:00 (Andreas: no anomalies)"),
-                        Patch(facecolor="white", edgecolor=S.AXIS, label="export 20.11.2026 (no statement from Andreas)"),
+    fig.legend(handles=[Patch(color=S.CRITICAL, alpha=0.15, label="export 04.11.2026 until 04.11. 10:50 (anomalies)"),
+                        Patch(color=S.GOOD, alpha=0.5, label="04.11. 10:50-15:00 (no anomalies)"),
+                        Patch(facecolor="white", edgecolor=S.AXIS, label="export 20.11.2026 (no statement)"),
                         Line2D([], [], color=S.NORMAL, label="highest value in each 10 minutes (fill weight: also the lowest)"),
                         Line2D([], [], marker="o", ls="", color=S.CRITICAL, label="beyond the rule line")],
                loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.03), fontsize=9.5)
@@ -217,7 +217,7 @@ def characterise(w: pd.DataFrame, raw: dict) -> tuple[dict, dict]:
     for v in sorted(st["value"].unique()):
         t = st.loc[st["value"] == v, "timestamp"]
         a, c = int((t < CLEAN_START).sum()), int((t >= CLEAN_START).sum())
-        rate_rows.append({WS_Cur_State: int(v), "meaning (Andreas)": CD.WS_STATES.get(int(v), str(v)),
+        rate_rows.append({WS_Cur_State: int(v), "meaning": CD.WS_STATES.get(int(v), str(v)),
                           "entries until 10:50": a, "per hour until 10:50": a / h_anom,
                           "entries 10:50-15:00": c, "per hour 10:50-15:00": c / h_clean})
     rng_rows = []
@@ -324,7 +324,7 @@ def fig_rare_where(w: pd.DataFrame, flags: pd.DataFrame, path: Path, title: str)
     axes[0].set_title(title)
     fig.legend(handles=[Line2D([], [], marker="o", ls="", color=S.NORMAL, label="all values"),
                         Line2D([], [], marker="o", ls="", color=S.CRITICAL, label="rare value"),
-                        Patch(color=S.GOOD, alpha=0.3, label="04.11. 10:50-15:00 (Andreas: no anomalies)")],
+                        Patch(color=S.GOOD, alpha=0.3, label="04.11. 10:50-15:00 (no anomalies)")],
                loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.02))
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     S.save(fig, path)
@@ -382,7 +382,7 @@ def fig_calendar(eps1: pd.DataFrame, eps2: pd.DataFrame, w1: pd.DataFrame, w2: p
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d.%m"))
     ax.set_title("Episodes outside the clean-window range (each tick = one episode)")
     ax.set_xlabel("date (2026)")
-    fig.legend(handles=[Patch(color=S.GOOD, alpha=0.4, label="04.11. 10:50-15:00 (Andreas: no anomalies)"),
+    fig.legend(handles=[Patch(color=S.GOOD, alpha=0.4, label="04.11. 10:50-15:00 (no anomalies)"),
                         Patch(color=S.MUTED, alpha=0.5, label="INVALID rows (04.11. 15:00-15:45)")], loc="lower right", ncol=2,
                bbox_to_anchor=(1.0, -0.02))
     fig.tight_layout(rect=(0, 0.06, 1, 1))
@@ -529,7 +529,7 @@ def fig_export_timeline(w1, w2, path: Path) -> None:
     ax.set_ylim(1.6, -0.8)
     ax.xaxis.set_major_locator(mdates.DayLocator(interval=2))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d.%m"))
-    fig.legend(handles=[Patch(color=S.GOOD, label="04.11. 10:50-15:00 (Andreas: no anomalies)"),
+    fig.legend(handles=[Patch(color=S.GOOD, label="04.11. 10:50-15:00 (no anomalies)"),
                         Patch(color=S.MUTED, label="INVALID rows (04.11. 15:00-15:45)")], loc="upper right", ncol=2)
     fig.tight_layout()
     S.save(fig, path)
@@ -645,9 +645,9 @@ def main() -> None:
         rare[exp] = {"shares": sh, "flags": fl, "events": ev, "model": model}
     M["rare values: ranking while running, export 04.11.2026"] = fig_frequency_ranking(w1, FIG / "fig02_value_frequency_ranking.png")
     fig_rare_where(w1, rare[E1]["flags"], FIG / "fig03_rare_values_export_2026-11-04.png",
-                   "Rare values over time, export 04.11.2026 (Andreas: anomalies until 04.11. ~10:50)")
+                   "Rare values over time, export 04.11.2026 (anomalies until 04.11. ~10:50)")
     fig_rare_where(w2, rare[E2]["flags"], FIG / "fig03b_rare_values_export_2026-11-20.png",
-                   "Rare values over time, export 20.11.2026 (no statement from Andreas)")
+                   "Rare values over time, export 20.11.2026 (no statement)")
     ev1 = rare[E1]["events"]
     M["rare value events"] = {"export 04.11.2026 until 10:50": int((ev1[LABEL] == LBL_ANOM).sum()),
                               "export 04.11.2026 10:50-15:00": int((ev1[LABEL] == LBL_CLEAN).sum()),
@@ -865,7 +865,7 @@ def write_insights(M: dict, path: Path) -> None:
     for exp, i in M["inventory"].items():
         a(f"- **{i['label']}**: {i['start']} -> {i['end']} ({i['days']:.2f} days), {i['rows per cyclic variable']:,} rows per "
           f"cyclic variable, {i['timestamps without CurMachSpeed value']} timestamps without a CurMachSpeed value, {i['runs (ProcessedCount resets + 1)']} runs.")
-    a("- The exports do not overlap. Andreas' statement (anomalies until 04.11. ~10:50, none 10:50-15:00) covers the export of 04.11.2026 only.")
+    a("- The exports do not overlap. The anomaly statement (anomalies until 04.11. ~10:50, none 10:50-15:00) covers the export of 04.11.2026 only.")
     a("\n## Simple rules (thresholds = range in 04.11. 10:50-15:00, widened a little)")
     for r in M["rule_hits_per_day"][E1]:
         a(f"- {r['day']}: " + ", ".join(f"{k}: {r[k]}" for k in RULES))

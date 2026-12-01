@@ -5,7 +5,7 @@ All numbers are computed from `data/txt/*.TXT`. Variable names are the real zeno
 ## Data
 - **Export 04.11.2026 (cyclic 3 s)**: 29.10.2026 06:50:00 -> 04.11.2026 15:00:00 (6.34 days), 182,576 rows per cyclic variable, 82 timestamps without a CurMachSpeed value, 92 runs.
 - **Export 20.11.2026 (cyclic 10 s)**: 04.11.2026 15:00:00 -> 20.11.2026 11:00:00 (15.83 days), 136,801 rows per cyclic variable, 272 timestamps without a CurMachSpeed value, 223 runs.
-- The exports do not overlap. Andreas' statement (anomalies until 04.11. ~10:50, none 10:50-15:00) covers the export of 04.11.2026 only.
+- The exports do not overlap. The anomaly statement (anomalies until 04.11. ~10:50, none 10:50-15:00) covers the export of 04.11.2026 only.
 
 ## Simple rules (thresholds = range in 04.11. 10:50-15:00, widened a little)
 - 2026-10-29: Sim/Global/M7_CompAir > 33 (running): 74, Sim/Global/M7_CompAir > 2.3 (stopped): 74, Sim/Global/M7_Power > 11.4 (running): 53, Sim/Global/M7_FillWeight < 493.6 or > 506.1 (running): 49
@@ -14,7 +14,7 @@ All numbers are computed from `data/txt/*.TXT`. Variable names are the real zeno
 - 2026-11-01: Sim/Global/M7_CompAir > 33 (running): 79, Sim/Global/M7_CompAir > 2.3 (stopped): 636, Sim/Global/M7_Power > 11.4 (running): 60, Sim/Global/M7_FillWeight < 493.6 or > 506.1 (running): 73
 - 2026-11-02: Sim/Global/M7_CompAir > 33 (running): 134, Sim/Global/M7_CompAir > 2.3 (stopped): 604, Sim/Global/M7_Power > 11.4 (running): 42, Sim/Global/M7_FillWeight < 493.6 or > 506.1 (running): 81
 - 2026-11-03: Sim/Global/M7_CompAir > 33 (running): 113, Sim/Global/M7_CompAir > 2.3 (stopped): 521, Sim/Global/M7_Power > 11.4 (running): 65, Sim/Global/M7_FillWeight < 493.6 or > 506.1 (running): 54
-- 2026-11-04 10:50-15:00 (Andreas: no anomalies): Sim/Global/M7_CompAir > 33 (running): 0, Sim/Global/M7_CompAir > 2.3 (stopped): 0, Sim/Global/M7_Power > 11.4 (running): 0, Sim/Global/M7_FillWeight < 493.6 or > 506.1 (running): 0
+- 2026-11-04 10:50-15:00 (no anomalies): Sim/Global/M7_CompAir > 33 (running): 0, Sim/Global/M7_CompAir > 2.3 (stopped): 0, Sim/Global/M7_Power > 11.4 (running): 0, Sim/Global/M7_FillWeight < 493.6 or > 506.1 (running): 0
 - 2026-11-04 until 10:50: Sim/Global/M7_CompAir > 33 (running): 41, Sim/Global/M7_CompAir > 2.3 (stopped): 201, Sim/Global/M7_Power > 11.4 (running): 49, Sim/Global/M7_FillWeight < 493.6 or > 506.1 (running): 46
 
 ## What differs between until 10:50 and 10:50-15:00 (export 04.11.2026)

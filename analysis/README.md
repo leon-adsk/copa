@@ -40,20 +40,20 @@ tables in `results/tables/` and the bottle counters.
 
 | fact | source |
 |---|---|
-| Columns: Date; Time; Variable name; value; Status. Ignore rows with status INVALID | Andreas Grün, mail 13.11.2026 |
+| Columns: Date; Time; Variable name; value; Status. Ignore rows with status INVALID | COPA-DATA, mail 13.11.2026 |
 | Export of 04.11.2026 (files `*261104*`): two cyclic archives at 3 s (`FP...`, `17...`) and one recording on change (`07...`) | same mail |
-| Export of 20.11.2026 (files `*261120*`): cyclic archives at 10 s | Andreas Grün, mail 20.11.2026 |
+| Export of 20.11.2026 (files `*261120*`): cyclic archives at 10 s | COPA-DATA, mail 20.11.2026 |
 | "plenty anomalies over and over again between October 29 and November 4th ~10:50; after that, so Nov 4 ~10:50 - 15:00, no anomalies occurred anymore" | mail 13.11.2026 |
-| Meaning of every variable | README.md, "Variable Descriptions" (copied from Andreas' mail) |
+| Meaning of every variable | README.md, "Variable Descriptions" (copied from the mail of 13.11.2026) |
 | `Sim/Global/M7.Status.StateCurrent` uses PackML state numbers | Leon, `notebooks/master_wide_construction.py` |
 
 Checked in the files: the export of 04.11.2026 covers 29.10.2026 06:50 - 04.11.2026 15:00 (0 INVALID rows), the export of
 20.11.2026 covers 04.11.2026 15:00 - 20.11.2026 11:00 (4,086 INVALID rows, all on 04.11. between 15:00:10 and 15:45:20).
-The exports do not overlap. Andreas' statement covers the export of 04.11.2026 only.
+The exports do not overlap. The anomaly statement covers the export of 04.11.2026 only.
 
 ## How to see the anomalies (start here)
 
-Compare the export of 04.11.2026 before 10:50 (Andreas: anomalies) with 10:50-15:00 (Andreas: no anomalies):
+Compare the export of 04.11.2026 before 10:50 (anomalies) with 10:50-15:00 (no anomalies):
 
 | variable | range while `Sim/Global/M7.Status.CurMachSpeed` = 990 or 1089, 10:50-15:00 | range before 10:50 | rule |
 |---|---|---|---|
@@ -73,14 +73,14 @@ Compare the export of 04.11.2026 before 10:50 (Andreas: anomalies) with 10:50-15
   `order end: CurMachSpeed 1100 with MachSpeed 550` (one row at the end of a run; also seen in 10:50-15:00, so not scored),
   `no CurMachSpeed value (INVALID row or no sample in archive FP)`.
 * `run_id`: +1 at every reset of `Sim/Global/M7.Admin.ProductData_ProcessedCount` (as in Leon's master.csv).
-* `Andreas label`: `anomalies (until 04.11. ~10:50)`, `no anomalies (04.11. 10:50-15:00)`, `no statement (export 20.11.2026)`.
+* `anomaly label`: `anomalies (until 04.11. ~10:50)`, `no anomalies (04.11. 10:50-15:00)`, `no statement (export 20.11.2026)`.
 * `<variable> [rolling mean]` / `[rolling std]`: 60 s window (at least 5 rows), inside running stretches only.
 
 ## Methods
 
 * **Rare values** (unsupervised): count how often each value of a variable occurs (same machine condition). A value seen
   in fewer than 1 of 10,000 rows is rare. Rare rows less than 2 min apart form one alarm event.
-* **Outside clean-window range** (uses Andreas' label): range of 10:50-15:00 widened by one standard deviation of that
+* **Outside clean-window range** (uses the anomaly label): range of 10:50-15:00 widened by one standard deviation of that
   window, for the values and their rolling mean/std. Flags of one variable less than 5 min apart form one **episode**.
   The plain min-max of the short window caused false alarms in an out-of-sample test, hence the widening.
 * **Isolation Forest** (unsupervised): sklearn, 200 trees, 1 % alarm budget per machine condition.

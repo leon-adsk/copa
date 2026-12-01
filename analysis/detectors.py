@@ -11,7 +11,7 @@ window) and INVALID rows are not scored.
 
 Method "rare values"            : how often does this value of the variable occur (same machine condition)?
                                   Values seen in fewer than 1 of 10,000 rows are flagged. Unsupervised.
-Method "outside clean range"    : value outside the range seen in Andreas' clean window (04.11.2026 10:50-15:00),
+Method "outside clean range"    : value outside the range seen in the clean window (04.11.2026 10:50-15:00),
                                   widened by one standard deviation of that window. Also for rolling mean / rolling
                                   standard deviation over 60 s while running.
 Method "Isolation Forest"       : sklearn IsolationForest per machine condition. Unsupervised.

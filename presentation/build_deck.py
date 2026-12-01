@@ -211,7 +211,7 @@ def main() -> None:
     footer(s, 1)
     s.notes_slide.notes_text_frame.text = (
         f"Question (PDF slide 9): {QUESTIONS[1]}\n\n"
-        "Label (mail Andreas Grün, 13.11.2026): anomalies until 04.11.2026 ~10:50, none from 10:50 to 15:00. "
+        "Label (COPA-DATA, mail 13.11.2026): anomalies until 04.11.2026 ~10:50, none from 10:50 to 15:00. "
         f"That window is {ch['clean hours']:.2f} h, so one false alarm there equals {one_fa:.1f} per day.\n"
         f"M07.WS_Cur_State = 1024 (Equipment Failure): {ef['until 10:50']:.2f}/h before 10:50, {ef['10:50-15:00']:.2f}/h after.\n"
         f"Ranges while running (CurMachSpeed 990/1089): {CA} 25.8-31.5 after 10:50 vs. up to 38.6 before; {PW} up to 10.8 vs. 12.7; "

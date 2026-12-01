@@ -6,15 +6,15 @@ Data source (nothing else is ever substituted):
                      If the files are only LFS pointers, run `git lfs pull` first.
 
 Facts this module relies on, with their source:
-    * Columns: Date; Time; Variable name; value; Status            -> Andreas Gruen, mail 13.11.2026
-    * Ignore every row whose status contains INVALID               -> Andreas Gruen, mail 13.11.2026
+    * Columns: Date; Time; Variable name; value; Status            -> COPA-DATA, mail 13.11.2026
+    * Ignore every row whose status contains INVALID               -> COPA-DATA, mail 13.11.2026
     * Export of 04.11.2026: two cyclic archives (3 s) + one archive recording on change -> mail 13.11.2026
     * Export of 20.11.2026: same archives, cyclic sampling time 10 s                    -> mail 20.11.2026
     * "plenty anomalies ... between October 29 and November 4th ~10:50; after that, so Nov 4 ~10:50 - 15:00,
-       no anomalies occurred anymore"                              -> Andreas Gruen, mail 13.11.2026
+       no anomalies occurred anymore"                              -> COPA-DATA, mail 13.11.2026
       This statement covers the export of 04.11.2026 (it ends 04.11.2026 15:00). The export of 20.11.2026 starts
-      04.11.2026 15:00; Andreas made no statement about it.
-    * Variable meanings: README.md "Variable Descriptions" (copied from Andreas' mail)
+      04.11.2026 15:00; there is no statement about it.
+    * Variable meanings: README.md "Variable Descriptions" (copied from that mail)
 """
 from __future__ import annotations
 
@@ -55,9 +55,9 @@ EXPORTS = {
         "cyclic_s": 10,
     },
 }
-LABELLED = "export_2026-11-04"   # the only export Andreas' anomaly statement covers
+LABELLED = "export_2026-11-04"   # the only export the anomaly statement covers
 
-CLEAN_START = pd.Timestamp("2026-11-04 10:50:00")   # Andreas: no anomalies from ~10:50 ...
+CLEAN_START = pd.Timestamp("2026-11-04 10:50:00")   # mail 13.11.2026: no anomalies from ~10:50 ...
 CLEAN_END = pd.Timestamp("2026-11-04 15:00:00")     # ... until the end of the export (15:00)
 
 # ----------------------------------------------------------------------------- derived columns (defined from real values)
@@ -67,7 +67,7 @@ STOPPED = "stopped: CurMachSpeed 0"
 ORDER_END = "order end: CurMachSpeed 1100 with MachSpeed 550"
 INVALID = "no CurMachSpeed value (INVALID row or no sample in archive FP)"
 RUN_ID = "run_id"                  # as in Leon's master.csv: +1 at every reset of ProcessedCount
-LABEL = "Andreas label"
+LABEL = "anomaly label"
 LBL_ANOM = "anomalies (until 04.11. ~10:50)"
 LBL_CLEAN = "no anomalies (04.11. 10:50-15:00)"
 LBL_NONE = "no statement (export 20.11.2026)"
@@ -95,7 +95,7 @@ def check_real_file(path: Path) -> None:
 
 
 def read_txt(path: Path) -> pd.DataFrame:
-    """One raw zenon export -> rows with Andreas' column names plus a timestamp."""
+    """One raw zenon export -> rows with the column names from the mail plus a timestamp."""
     check_real_file(path)
     df = pd.read_csv(path, sep=";", header=None, names=["Date", "Time", "Variable name", "value", "Status"],
                      dtype={"Date": str, "Time": str, "Variable name": str, "value": float, "Status": str})
