@@ -1,7 +1,6 @@
 # analysis/ - the anomalies of the COPA-DATA filler M7
 
-Filler M7, two zenon exports (29.10.-20.11.2026). Slides for COPA-DATA: `presentation/M7_anomaly_findings.pptx`, made by
-`presentation/build_deck.py` from `results/results.json` and the graph code of the notebook (`uv run --with python-pptx --with qrcode python presentation/build_deck.py`).
+Filler M7, two zenon exports (29.10.-20.11.2026). The slides for COPA-DATA use the same results and graph code; their build scripts are in commit fc03222 (`presentation/`).
 
 ## The notebook
 Open it with this link; it always loads the newest version that was pushed to branch `jbt`:
