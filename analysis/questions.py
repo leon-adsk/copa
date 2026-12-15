@@ -1,5 +1,5 @@
 """
-questions.py - the research questions, the costs and the forecast, all on the corrected list of eight kinds of anomalies.
+questions.py - the research questions, the costs and the forecast, all on the list of eight kinds of anomalies.
 
 Reference: the timetable of the simulation. Every cycle (240 minutes of simulation time, it starts with the compressed-air
 anomaly) should contain each of the eight kinds once, at its place. The places are learned on 29.10.-01.11. only.

@@ -1,8 +1,6 @@
 # analysis/ - the anomalies of the COPA-DATA filler M7
 
-**Corrected on 01.12.2026.** The earlier analysis (three variables, 162 episodes) was incomplete and partly wrong. What
-changed is listed at the top of `notebooks/anomaly_findings_colab.ipynb`. The old scripts and results were removed (they are
-still in the git history). The slides in `presentation/` are from before the correction: do not use them.
+Filler M7, two zenon exports (29.10.-20.11.2026). The slides in `presentation/` are not up to date.
 
 ## The notebook
 Open it with this link; it always loads the newest version that was pushed to branch `jbt`:
